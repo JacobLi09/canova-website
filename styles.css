@@ -430,11 +430,8 @@ body.page-loaded .home-graphic {
 
 .reviews-window {
     width: 100%;
-    overflow-x: auto;
+    overflow: hidden;
     overflow-y: hidden;
-    scroll-behavior: auto;
-    scrollbar-color: var(--canova-red) rgba(196, 30, 58, 0.12);
-    scrollbar-width: thin;
     mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
 
@@ -477,10 +474,10 @@ body.page-loaded .home-graphic {
     display: flex;
     width: max-content;
     animation: reviews-conveyor 72s linear infinite;
+    will-change: transform;
 }
 
-.reviews-window:hover .reviews-track,
-.reviews-window:focus-within .reviews-track {
+.reviews-window:hover .reviews-track {
     animation-play-state: paused;
 }
 
@@ -542,11 +539,15 @@ body.page-loaded .home-graphic {
 @media (prefers-reduced-motion: reduce) {
     .reviews-window {
         overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-color: var(--canova-red) rgba(196, 30, 58, 0.12);
+        scrollbar-width: thin;
         mask-image: none;
     }
 
     .reviews-track {
         animation: none;
+        will-change: auto;
     }
 }
 
