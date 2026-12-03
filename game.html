@@ -23,6 +23,7 @@
 				<div class="xp-bar">
 					<div class="xp-fill" id="xpFill" style="width: 0%"></div>
 				</div>
+				<div class="xp-progress-label" id="xpProgressLabel">0 / 100 XP to next level</div>
 			</div>
 			<div class="hours">
 				<div class="hours-label">Volunteer Hours</div>
@@ -40,18 +41,34 @@
 				<h2>Active Quests</h2>
 				<button id="addQuestBtn" class="btn">+ Add New Quest</button>
 			</div>
+			<div class="quest-filters" role="group" aria-label="Filter quests">
+				<button type="button" class="quest-filter active" data-quest-filter="active" aria-pressed="true">Active</button>
+				<button type="button" class="quest-filter" data-quest-filter="completed" aria-pressed="false">Completed</button>
+				<button type="button" class="quest-filter" data-quest-filter="all" aria-pressed="false">All</button>
+			</div>
 			<div id="questsList" class="quests-list" role="list"></div>
 
 			<div class="skill-panel">
 				<div class="section-header skill-header">
-					<h2>English Skill Tree</h2>
-					<a href="skill-tree.html" class="btn secondary-link">Open full map</a>
+					<h2>Skill Trees</h2>
+					<button id="addSkillTreeBtn" class="btn" type="button">+ Add Skill Tree</button>
 				</div>
-				<div id="skillTree" class="skill-tree"></div>
+				<div id="skillTree" class="skill-tree-list" aria-label="Available skill trees"></div>
 			</div>
 		</section>
 
 		<section class="right-col">
+			<div class="weekly-panel">
+				<div class="weekly-heading">
+					<div>
+						<p class="eyebrow">Fresh goals every week</p>
+						<h3>Weekly Challenges</h3>
+					</div>
+					<span class="weekly-refresh">Resets Monday</span>
+				</div>
+				<div id="weeklyChallenges" class="weekly-challenges" aria-live="polite"></div>
+			</div>
+
 			<div class="session-log">
 				<h3>Quick Session Log</h3>
 				<form id="sessionForm" class="session-form">
@@ -96,10 +113,36 @@
 					</select>
 				</label>
 				<label>XP Reward <input id="questXp" type="number" min="10" step="5" value="25" required></label>
+				<label>Due date <input id="questDueDate" type="date"></label>
 				<div class="form-actions"><button class="btn primary" type="submit">Create Quest</button></div>
 			</form>
 		</div>
 	</div>
+	<div id="skillTreeModal" class="modal" aria-hidden="true">
+		<div class="modal-panel">
+			<button class="modal-close" id="closeSkillTreeModal" type="button" aria-label="Close">×</button>
+			<h4>Add a Skill Tree</h4>
+			<form id="skillTreeForm">
+				<label>Choose a tree
+					<select id="skillTreeTemplate" required>
+						<option value="">Select a tree</option>
+						<option value="math">Math Skill Tree</option>
+						<option value="science">Science Skill Tree</option>
+						<option value="history">History Skill Tree</option>
+						<option value="custom">Create a custom tree</option>
+					</select>
+				</label>
+				<div id="presetTreePreview" class="preset-tree-preview" aria-live="polite" hidden></div>
+				<div id="customSkillTreeFields" hidden>
+					<label>Tree title <input id="newTreeTitle" placeholder="My Skill Tree"></label>
+					<label>Subject <input id="newTreeSubject" placeholder="Subject"></label>
+					<label>Focus <textarea id="newTreeSummary" rows="3" placeholder="What should learners build confidence in?"></textarea></label>
+				</div>
+				<div class="form-actions"><button class="btn primary" type="submit">Create Tree</button></div>
+			</form>
+		</div>
+	</div>
+	<div id="gameToast" class="game-toast" role="status" aria-live="polite"></div>
 
 	<script src="game.js" defer></script>
 </body>
